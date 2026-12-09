@@ -25,3 +25,26 @@ func ReadLines(path string) ([]string, error) {
 
 	return result, nil
 }
+
+func ReadRuneGrid(path string) ([][]rune, error) {
+	lines, err := ReadLines(path)
+	if err != nil {
+		return nil, err
+	}
+
+	result := make([][]rune, 0, len(lines))
+
+	for row, line := range lines {
+		if len(line) == 0 {
+			continue
+		}
+
+		result = append(result, make([]rune, 0, len(line)))
+
+		for _, letter := range line {
+			result[row] = append(result[row], letter)
+		}
+	}
+
+	return result, nil
+}

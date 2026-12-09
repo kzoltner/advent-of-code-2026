@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"strings"
 
 	aoc "github.com/kzoltner/advent-of-code-2026/internal"
 )
@@ -51,7 +52,27 @@ func AreChunksEqual(firstChunk string, secondChunk string) bool {
 }
 
 func main() {
-	SolvePart1()
+	// SolvePart1()
+	SolvePart2()
+}
+
+func SolvePart2() {
+	lines, err := aoc.ReadLines("input.txt")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	var sb strings.Builder
+
+	for _, line := range lines {
+		sb.WriteString(line)
+	}
+
+	barcode := sb.String()
+
+	total := SolveLine(barcode)
+
+	log.Printf("Total: %d", total)
 }
 
 func SolvePart1() {
@@ -81,16 +102,11 @@ func SolveLine(line string) int {
 	for size := 1; size <= len(line); size++ {
 		chunks := GetChunks(line, size)
 
-		log.Printf("Chunks: %v", chunks)
-
 		allEqual := true
 
 		for firstIdx, firstChunk := range chunks {
 			for secondIdx := firstIdx + 1; secondIdx < len(chunks); secondIdx++ {
 				secondChunk := chunks[secondIdx]
-
-				// 				log.Printf("Comparing %v to %v", firstChunk, secondChunk)
-
 				if !AreChunksEqual(firstChunk, secondChunk) {
 					allEqual = false
 					break
